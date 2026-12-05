@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airbnb Analytics Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f7f5f5;
+            min-height: 100vh;
+            height: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            padding: 20px 0;
+            position: relative;
+        }
+
+        .bg-circle {
+            position: absolute;
+            background-color: #888888;
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.8;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .circle-1 {
+            width: 150px;
+            height: 150px;
+            top: -50px;
+            left: 10%;
+        }
+
+        .circle-2 {
+            width: 120px;
+            height: 120px;
+            top: -40px;
+            left: 45%;
+            animation-delay: 1s;
+        }
+
+        .circle-3 {
+            width: 180px;
+            height: 180px;
+            top: -60px;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .circle-4 {
+            width: 100px;
+            height: 100px;
+            bottom: -30px;
+            left: 5%;
+            animation-delay: 1.5s;
+        }
+
+        .circle-5 {
+            width: 140px;
+            height: 140px;
+            bottom: -50px;
+            left: 40%;
+            animation-delay: 0.5s;
+        }
+
+        .circle-6 {
+            width: 130px;
+            height: 130px;
+            bottom: -40px;
+            right: 15%;
+            animation-delay: 2.5s;
+        }
+
+        .circle-7 {
+            width: 80px;
+            height: 80px;
+            top: 40%;
+            left: -20px;
+        }
+
+        .circle-8 {
+            width: 90px;
+            height: 90px;
+            bottom: 30%;
+            right: -30px;
+            animation-delay: 1.8s;
+        }
+
+        .circle-9 {
+            width: 60px;
+            height: 60px;
+            top: 20%;
+            right: -10px;
+            animation-delay: 0.8s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .dashboard-container {
+            background-color: #FF5A5F;
+            width: 95vw;
+            min-height: 1100px;
+            height: auto;
+            border-radius: 40px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 50px rgba(255, 90, 95, 0.25);
+            z-index: 10;
+            margin: 20px 0;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .search-pills {
+            display: flex;
+            gap: 15px;
+        }
+
+        .pill {
+            background-color: #ffffff;
+            height: 40px;
+            width: 200px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            color: #717171;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .pill:hover {
+            background-color: #ffe4e4;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            color: #ffffff;
+            gap: 12px;
+        }
+
+        .logo-divider {
+            font-size: 44px;
+            font-weight: 300;
+            opacity: 0.7;
+            margin-right: 25px;
+        }
+
+        .airbnb-logo-svg {
+            width: 32px;
+            height: 32px;
+            fill: #ffffff;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .main-body {
+            display: flex;
+            gap: 20px;
+            flex: 1;
+        }
+
+        .sidebar {
+            background-color: #ffffff;
+            width: 260px;
+            border-radius: 25px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .sidebar-title {
+            color: #484848;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        .kpi-box {
+            background-color: #f7f5f5;
+            padding: 15px;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column; gap: 5px;
+        }
+
+        .kpi-title {
+            font-size: 12px;
+            color: #717171;
+            font-weight: 600;
+        }
+
+        .kpi-value {
+            font-size: 22px;
+            color: #FF5A5F;
+            font-weight: 800;
+        }
+
+        .content-area {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-auto-rows: minmax(300px, auto);
+            gap: 20px;
+        }
+
+        .chart-card {
+            background-color: #ffffff;
+            border-radius: 20px;
+            padding: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chart-title {
+            font-size: 15px;
+            color: #484848;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .chart-container {
+            flex: 1;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 200px;
+        }
+
+        .chart-wide {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-container {
+                width: 98vw;
+                padding: 15px;
+                min-height: auto;
+            }
+
+            .main-body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .kpi-box {
+                flex: 1;
+                min-width: 150px;
+            }
+
+            .content-area {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-wide {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-circle circle-1"></div>
+    <div class="bg-circle circle-2"></div>
+    <div class="bg-circle circle-3"></div>
+    <div class="bg-circle circle-4"></div>
+    <div class="bg-circle circle-5"></div>
+    <div class="bg-circle circle-6"></div>
+    <div class="bg-circle circle-7"></div>
+    <div class="bg-circle circle-8"></div>
+    <div class="bg-circle circle-9"></div>
+    <div class="dashboard-container">
+
+        <header class="header">
+
+            <div class="search-pills">
+
+                <div class="pill">Фільтр: Манхеттен</div>
+                <div class="pill">Тип: Усі</div>
+
+            </div>
+
+            <div class="logo-section">
+                <span class="logo-divider">|</span>
+                <svg
+                    version="1.0"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="160.000000pt"
+                    height="50.000000pt"
+                    viewBox="0 0 480.000000 151.000000"
+                    preserveAspectRatio="xMidYMid meet"
+                >
+                    <g
+                        transform="translate(0.000000,151.000000) scale(0.100000,-0.100000)"
+                        fill="#ffffff"
+                        stroke="none"
+                    >
+                        <path
+                            d="M623 1491 c-49 -18 -109 -69 -137 -115 -40 -66 -56 -97 -56 -111 0
+                            -8 -4 -15 -9 -15 -9 0 -37 -60 -33 -72 1 -5 -2 -8 -7 -8 -9 0 -37 -60 -33 -72
+                            1 -5 -2 -8 -7 -8 -9 0 -35 -54 -31 -66 1 -4 -2 -10 -7 -13 -14 -10 -45 -71
+                            -36 -71 4 0 3 -4 -2 -8 -10 -6 -125 -234 -125 -246 0 -3 -16 -38 -36 -78 -45
+                            -91 -86 -199 -79 -206 2 -3 1 -10 -4 -16 -20 -24 -10 -156 12 -156 6 0 7 -3 4
+                            -6 -4 -4 2 -19 13 -34 11 -16 20 -32 20 -37 0 -14 76 -84 83 -77 4 4 7 2 7 -4
+                            0 -6 26 -20 58 -32 77 -30 165 -23 254 19 66 31 99 54 177 128 49 48 42 49
+                            120 -24 25 -23 48 -40 53 -37 5 3 7 0 6 -6 -4 -18 107 -76 173 -90 190 -41
+                            363 89 377 282 5 76 -7 124 -66 253 -74 160 -204 420 -213 423 -5 2 -7 8 -4
+                            13 7 10 -22 69 -34 69 -4 0 -8 6 -8 13 0 6 -31 75 -69 152 -80 162 -139 231
+                            -219 259 -59 19 -87 19 -142 -3z m140 -85 c18 -7 46 -29 64 -47 39 -42 235
+                            -431 410 -814 43 -93 56 -134 60 -185 9 -118 -28 -192 -122 -239 -40 -20 -57
+                            -23 -119 -18 -39 2 -87 13 -106 23 -51 25 -145 99 -173 135 l-25 32 54 75 c30
+                            42 52 82 49 89 -2 8 -1 12 4 9 8 -5 34 48 65 132 38 103 7 240 -68 297 -104
+                            80 -239 74 -328 -14 -120 -118 -102 -275 59 -515 l53 -80 -45 -46 c-25 -25
+                            -43 -49 -40 -51 3 -3 -1 -6 -7 -6 -7 0 -40 -17 -72 -37 -69 -42 -107 -51 -184
+                            -43 -83 7 -142 47 -176 118 -39 83 -34 156 20 274 10 22 18 42 19 45 21 70
+                            389 790 420 822 54 56 123 72 188 44z m16 -551 c59 -33 72 -54 79 -131 4 -57
+                            -19 -169 -38 -184 -4 -3 -19 -27 -34 -55 -14 -27 -41 -68 -60 -89 l-33 -40
+                            -42 58 c-24 31 -59 92 -79 134 -33 68 -37 86 -37 154 0 90 16 119 85 155 56
+                            30 101 29 159 -2z"
+                        />
+                <path
+                    d="M2372 1197 c-37 -40 -28 -112 18 -137 67 -36 142 24 125 102 -13 58
+                    -101 80 -143 35z"
+                />
+                <path
+                    d="M3000 810 l0 -410 59 0 c51 0 61 3 66 20 8 24 21 25 41 5 24 -24 94
+                    -38 154 -31 77 9 191 80 174 108 -4 6 -3 8 3 5 19 -12 54 71 60 141 15 181
+                    -101 315 -274 315 -49 0 -71 -6 -107 -27 l-46 -27 0 156 0 155 -65 0 -65 0 0
+                    -410z m367 4 c50 -38 66 -77 61 -148 -4 -73 -25 -107 -84 -136 -66 -33 -149
+                    -25 -194 20 -18 18 -20 33 -20 129 l0 110 33 24 c41 32 61 37 122 31 32 -4 62
+                    -14 82 -30z"
+                />
+                <path
+                    d="M4230 810 l0 -410 60 0 c33 0 60 3 60 8 0 4 4 13 9 21 7 11 14 10 39
+                    -8 43 -30 135 -38 200 -17 54 18 134 82 157 125 7 15 21 55 29 89 14 51 14 70
+                    5 109 -37 152 -134 233 -279 233 -55 0 -74 -4 -104 -25 -20 -14 -39 -25 -41
+                    -25 -3 0 -5 70 -5 155 l0 155 -65 0 -65 0 0 -410z m360 10 c15 -11 30 -16 34
+                    -12 4 4 6 3 5 -3 -2 -5 5 -25 15 -44 26 -49 19 -144 -13 -188 -40 -54 -147
+                    -81 -204 -52 -62 32 -67 45 -67 159 0 99 2 108 24 129 13 12 36 26 52 31 41
+                    13 123 2 154 -20z"
+                />
+                <path
+                    d="M1905 954 c-53 -14 -112 -52 -142 -92 -47 -64 -57 -95 -58 -182 0
+                    -78 3 -90 33 -145 39 -71 86 -110 161 -131 66 -20 151 -12 191 16 35 25 47 25
+                    55 0 5 -17 15 -20 61 -20 l54 0 0 275 0 275 -59 0 c-51 0 -61 -3 -66 -20 -6
+                    -20 -7 -19 -49 5 -50 29 -113 36 -181 19z m191 -135 c39 -24 42 -36 42 -152 0
+                    -99 -6 -115 -60 -143 -34 -18 -109 -18 -151 0 -18 7 -45 28 -62 45 -25 28 -30
+                    41 -33 99 -2 54 1 73 17 99 49 79 165 103 247 52z"
+                />
+                <path
+                    d="M2834 960 c-18 -4 -48 -17 -68 -29 -36 -23 -36 -23 -36 -2 0 19 -6
+                    21 -65 21 l-65 0 2 -272 3 -273 63 -3 62 -3 0 200 0 199 37 23 c25 16 57 25
+                    100 27 l63 4 0 43 c0 67 -23 83 -96 65z"
+                />
+                <path
+                    d="M3867 960 c-21 -4 -51 -17 -67 -29 -36 -26 -36 -26 -43 -1 -4 17 -14
+                    20 -61 20 l-56 0 0 -275 0 -275 65 0 65 0 0 199 0 200 29 20 c16 12 34 21 41
+                    21 6 0 9 4 6 8 -5 9 106 -2 122 -12 5 -3 17 -21 26 -40 13 -27 16 -69 16 -215
+                    l0 -182 63 3 62 3 0 200 c0 211 -6 245 -49 293 -45 51 -138 77 -219 62z"
+                />
+                <path
+                    d="M2370 675 l0 -276 63 3 62 3 0 270 0 270 -62 3 -63 3 0 -276z"
+                />
+            </g>
+        </svg>
+    </div>
+    </header>
+
+        <main class="main-body">
+
+            <aside class="sidebar">
+
+                <div class="sidebar-title">Ключові метрики</div>
+
+                <div class="kpi-box">
+                    <span class="kpi-title">Середня ціна (Entire home)</span>
+                    <span class="kpi-value">$249.50</span>
+                </div>
+
+                <div class="kpi-box">
+                    <span class="kpi-title">Середня ціна (Private room)</span>
+                    <span class="kpi-value">$112.30</span>
+                </div>
+
+                <div class="kpi-box">
+                    <span class="kpi-title">Миттєве бронювання</span>
+                    <span class="kpi-value">42%</span>
+                </div>
+
+                <div class="kpi-box">
+                    <span class="kpi-title">Всього оголошень</span>
+                    <span class="kpi-value">25,843</span>
+                </div>
+
+            </aside>
+
+            <section class="content-area">
+
+                <div class="chart-card">
+                    <div class="chart-title">A/B Тест: Ціна за типом житла</div>
+                    <div class="chart-container">
+                        <canvas id="priceChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-title">Розподіл типів житла (Doughnut)</div>
+                    <div class="chart-container">
+                        <canvas id="roomTypeChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-title">Гістограма розподілу цін</div>
+                    <div class="chart-container">
+                        <canvas id="histogramChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-title">Політика скасування (Polar Area)</div>
+                    <div class="chart-container">
+                        <canvas id="policyChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card chart-wide">
+                    <div class="chart-title">Топ-5 районів за кількістю опублікованих оголошень</div>
+                    <div class="chart-container">
+                        <canvas id="neighbourhoodChart"></canvas>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            Chart.defaults.font.family = "'Segoe UI', sans-serif";
+            Chart.defaults.color = '#717171';
+
+            new Chart(document.getElementById('priceChart').getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: ['Entire home/apt', 'Private room', 'Shared room'],
+                    datasets: [{
+                        label: 'Середня ціна ($)',
+                        data: [249.50, 112.30, 65.80],
+                        backgroundColor: ['#FF5A5F', '#FFB4B6', '#FFE4E4'],
+                        borderRadius: 8,
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: '#f0f0f0' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            new Chart(document.getElementById('roomTypeChart').getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Entire home/apt', 'Private room', 'Shared room'],
+                    datasets: [{
+                        data: [55, 40, 5],
+                        backgroundColor: ['#FF5A5F', '#FFB4B6', '#484848'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '65%',
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, padding: 15 } }
+                    }
+                }
+            });
+
+            new Chart(document.getElementById('histogramChart').getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: ['$0-100', '$100-200', '$200-300', '$300-500', '$500-1000', '$1000+'],
+                    datasets: [{
+                        label: 'Кількість оголошень',
+                        data: [4500, 12000, 6000, 2500, 800, 43],
+                        backgroundColor: '#FF5A5F',
+                        borderRadius: 4,
+                        barPercentage: 1.0,
+                        categoryPercentage: 1.0 // Робить стовпчики злитими, як у справжній гістограмі
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: '#f0f0f0' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            new Chart(document.getElementById('policyChart').getContext('2d'), {
+                type: 'polarArea',
+                data: {
+                    labels: ['Moderate', 'Flexible', 'Strict'],
+                    datasets: [{
+                        data: [12000, 9000, 4843],
+                        backgroundColor: ['#FF5A5F', '#FFB4B6', '#FFE4E4'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, padding: 15 } }
+                    }
+                }
+            });
+
+            new Chart(document.getElementById('neighbourhoodChart').getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: ['Manhattan', 'Brooklyn', 'Queens', 'Bronx', 'Staten Island'],
+                    datasets: [{
+                        label: 'Кількість оголошень (Райони)',
+                        data: [18500, 12500, 3400, 1200, 243],
+                        backgroundColor: '#FF5A5F',
+                        borderRadius: 6,
+                        barThickness: 40
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: '#f0f0f0' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            const dashboard = document.querySelector('.dashboard-container');
+            dashboard.style.opacity = '0';
+            dashboard.style.transform = 'scale(0.95)';
+
+            setTimeout(() => {
+                dashboard.style.transition = 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+                dashboard.style.opacity = '1';
+                dashboard.style.transform = 'scale(1)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
