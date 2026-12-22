@@ -22,6 +22,9 @@
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="DjangoConsoleOptions" custom-start-script="import sys; print('Python %s on %s' % (sys.version, sys.platform))&#10;import django; print('Django %s' % django.get_version())&#10;sys.path.extend([WORKING_DIR_AND_PYTHON_PATHS])&#10;if 'setup' in dir(django): django.setup()&#10;import django_manage_shell; django_manage_shell.run(PROJECT_ROOT)">
+    <option name="myCustomStartScript" value="import sys; print('Python %s on %s' % (sys.version, sys.platform))&#10;import django; print('Django %s' % django.get_version())&#10;sys.path.extend([WORKING_DIR_AND_PYTHON_PATHS])&#10;if 'setup' in dir(django): django.setup()&#10;import django_manage_shell; django_manage_shell.run(PROJECT_ROOT)" />
+  </component>
   <component name="Git.Settings">
     <option name="INCOMING_COMMITS_CHECK_STRATEGY" value="NONE" />
     <option name="PREVIEW_PUSH_PROTECTED_ONLY" value="true" />
@@ -34,61 +37,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.5475086264413571" />
-      <entry key="MS500" value="2.80573639654016" />
-      <entry key="S2" value="4.186408344468856" />
-      <entry key="S5" value="4.644091016317895" />
-      <entry key="S10" value="4.8165006293645805" />
-      <entry key="S30" value="4.937554585113874" />
-      <entry key="S60" value="4.969959121565294" />
-      <entry key="M2" value="5.298002285325987" />
-      <entry key="M5" value="16.48167117390324" />
-      <entry key="M10" value="49.04651599367998" />
-      <entry key="M15" value="80.39284207566065" />
-      <entry key="M30" value="194.2653161963834" />
-      <entry key="H1" value="453.351263274533" />
-      <entry key="H2" value="792.8992607033653" />
-      <entry key="H4" value="1081.1842215206923" />
-      <entry key="D1" value="1419.4776810582964" />
-      <entry key="W1" value="1489.0325858752963" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0000000000075242" />
+      <entry key="M2" value="1.0000129956446786" />
+      <entry key="M5" value="1.1365548291358956" />
+      <entry key="M10" value="4.995159123411781" />
+      <entry key="M15" value="14.578767932881206" />
+      <entry key="M30" value="62.06544066285285" />
+      <entry key="H1" value="215.730998425326" />
+      <entry key="H2" value="547.3400622642938" />
+      <entry key="H4" value="948.5309488887465" />
+      <entry key="D1" value="1556.6826061869854" />
+      <entry key="W1" value="1699.7675509567566" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="2.9940721143497556E-221" />
-      <entry key="S5" value="6.173533784548774E-89" />
-      <entry key="S10" value="7.9518946371585E-45" />
-      <entry key="S30" value="3.0588225783097545E-15" />
-      <entry key="S60" value="1.1359711107159378E-7" />
-      <entry key="M2" value="8.495424705890097E-4" />
-      <entry key="M5" value="0.20856423698142199" />
-      <entry key="M10" value="1.3638112407192002" />
-      <entry key="M15" value="2.6297163575952123" />
-      <entry key="M30" value="5.834168063663936" />
-      <entry key="H1" value="10.511667421346996" />
-      <entry key="H2" value="15.549622169429398" />
-      <entry key="H4" value="19.502077069400787" />
-      <entry key="D1" value="23.949440437882533" />
-      <entry key="W1" value="24.846206736231842" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="1.0932842123617381E-216" />
+      <entry key="S10" value="1.0456023203693367E-108" />
+      <entry key="S30" value="1.0149753916297853E-36" />
+      <entry key="S60" value="1.0074598709773921E-18" />
+      <entry key="M2" value="1.0037230051062048E-9" />
+      <entry key="M5" value="2.515764231007183E-4" />
+      <entry key="M10" value="0.01621565007315908" />
+      <entry key="M15" value="0.07384643211882798" />
+      <entry key="M30" value="0.6237371541095184" />
+      <entry key="H1" value="3.1573056460563578" />
+      <entry key="H2" value="8.524315828424683" />
+      <entry key="H4" value="14.668240448917555" />
+      <entry key="D1" value="23.586928829884318" />
+      <entry key="W1" value="25.639485319196318" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.442515863928244" />
-      <entry key="MS500" value="2.757583296110214" />
-      <entry key="S2" value="4.167450488373748" />
-      <entry key="S5" value="4.635622173194944" />
-      <entry key="S10" value="4.812100926754115" />
-      <entry key="S30" value="4.936049488339631" />
-      <entry key="S60" value="4.969196288972136" />
-      <entry key="M2" value="5.297748324544846" />
-      <entry key="M5" value="16.6770049702734" />
-      <entry key="M10" value="50.38263933815921" />
-      <entry key="M15" value="82.98931273261799" />
-      <entry key="M30" value="200.05212429017126" />
-      <entry key="H1" value="463.80201279865287" />
-      <entry key="H2" value="808.39370560084" />
-      <entry key="H4" value="1100.6481872042334" />
-      <entry key="D1" value="1443.4187099461128" />
-      <entry key="W1" value="1513.8775304533847" />
+      <entry key="MS100" value="8.198868144391451E-8" />
+      <entry key="MS500" value="0.03826051226250639" />
+      <entry key="S2" value="0.4422702176657703" />
+      <entry key="S5" value="0.7215643665588336" />
+      <entry key="S10" value="0.8494494490897229" />
+      <entry key="S30" value="0.9470636756062866" />
+      <entry key="S60" value="0.9731719661092425" />
+      <entry key="M2" value="0.9865077831396674" />
+      <entry key="M5" value="1.131376675830707" />
+      <entry key="M10" value="5.008546785196963" />
+      <entry key="M15" value="14.650386088596372" />
+      <entry key="M30" value="62.68453971206134" />
+      <entry key="H1" value="218.87156543489854" />
+      <entry key="H2" value="555.8356842711602" />
+      <entry key="H4" value="963.1715839228966" />
+      <entry key="D1" value="1580.261475701596" />
+      <entry key="W1" value="1725.405767261457" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -100,27 +103,29 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.OpenDjangoStructureViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "master",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
-    "settings.editor.selected.configurable": "vcs.Git"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;Django Server.DjangoProject.executor&quot;: &quot;Run&quot;,
+    &quot;JavaScript Debug.index.html.executor&quot;: &quot;Debug&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.OpenDjangoStructureViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.intellij.python.django.customization.DjangoModulesConfigurable&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="DjangoProject" type="Python.DjangoServer" factoryName="Django server">
       <module name="DjangoProject" />
@@ -129,8 +134,10 @@
       <option name="PARENT_ENVS" value="true" />
       <envs>
         <env name="PYTHONUNBUFFERED" value="1" />
+        <env name="DJANGO_SETTINGS_MODULE" value="airbnb_open_data_project.settings" />
       </envs>
       <option name="SDK_HOME" value="" />
+      <option name="SDK_NAME" value="D:\Projects\airbnb-open-data-dashboard\.venv" />
       <option name="WORKING_DIRECTORY" value="" />
       <option name="IS_MODULE_SDK" value="false" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
@@ -165,6 +172,9 @@
       <updated>1796484863128</updated>
       <workItem from="1796484864184" duration="13440000" />
       <workItem from="1796500507224" duration="409000" />
+      <workItem from="1797881825927" duration="726000" />
+      <workItem from="1797883254079" duration="3528000" />
+      <workItem from="1797889959684" duration="7962000" />
     </task>
     <servers />
   </component>
