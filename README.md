@@ -8,6 +8,10 @@ The project is designed as a practical full-stack Django example: it uses Postgr
 
 https://drive.google.com/file/d/1Z0rYWQ4RENtcdSXoH1BpR1mJ43ylfXQQ/view?usp=sharing
 
+#### 🚀 Live Demo: [Link](https://airbnb-open-data-dashboard.onrender.com)
+
+<img width="2047" height="907" alt="Medical Insurance Cost Estimator Chart Image" src="https://github.com/nazariikolesnikov/airbnb-open-data-dashboard/blob/main/airbnb-open-data-dashboard-overviews.png" /><br/>
+
 ## Features
 
 - Interactive KPI cards for key Airbnb metrics
