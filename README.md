@@ -4,7 +4,9 @@
 
 The project is designed as a practical full-stack Django example: it uses PostgreSQL for data storage, Chart.js for frontend visualizations, and Gunicorn for production serving on Render.
 
-###  Airbnb_Open_Data.csv (Google Drive): https://drive.google.com/file/d/1Z0rYWQ4RENtcdSXoH1BpR1mJ43ylfXQQ/view?usp=sharing
+###  Airbnb_Open_Data.csv (Google Drive): 
+
+https://drive.google.com/file/d/1Z0rYWQ4RENtcdSXoH1BpR1mJ43ylfXQQ/view?usp=sharing
 
 ## Features
 
